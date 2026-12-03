@@ -1,5 +1,9 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.6.6 · 2026-12-03 · Cargo del doctor destacado
+- Se actualiza el cargo del Dr. José Luis Morales en el lateral a Expert Implantologist, según indicación de Lili.
+- Se elimina CEO de la ficha del equipo.
+
 ## v2.6.5 · 2026-12-03 · Nuevo retrato del doctor destacado
 - Se sustituye la foto lateral por la fotografía enviada por Lili, con fondo transparente y sin los textos exteriores de la imagen original.
 - Se conserva la proporción del retrato en las distintas alturas de escritorio.
