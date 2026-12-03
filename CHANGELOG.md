@@ -1,5 +1,9 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.6.4 · 2026-12-03 · Doctor visible en pantallas de escritorio de menor altura
+- Se elimina la regla que ocultaba la foto y el nombre del destacado por debajo de 880 px de altura.
+- El lateral usa espacios y retrato más compactos en esas pantallas, con desplazamiento vertical disponible si hace falta.
+
 ## v2.6.3 · 2026-12-03 · Dr. José Luis Morales en el destacado lateral
 - Se corrige únicamente el nombre del destacado lateral a Dr. José Luis Morales, como indicó Lili.
 
