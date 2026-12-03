@@ -1,5 +1,10 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.6.5 · 2026-12-03 · Nuevo retrato del doctor destacado
+- Se sustituye la foto lateral por la fotografía enviada por Lili, con fondo transparente y sin los textos exteriores de la imagen original.
+- Se conserva la proporción del retrato en las distintas alturas de escritorio.
+- La foto queda pegada al borde izquierdo del lateral para integrar el corte del brazo. Los teléfonos, el nombre y los datos del doctor pasan a la derecha.
+
 ## v2.6.4 · 2026-12-03 · Doctor visible en pantallas de escritorio de menor altura
 - Se elimina la regla que ocultaba la foto y el nombre del destacado por debajo de 880 px de altura.
 - El lateral usa espacios y retrato más compactos en esas pantallas, con desplazamiento vertical disponible si hace falta.

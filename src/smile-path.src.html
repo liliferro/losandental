@@ -48,10 +48,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .rail ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
 .rail li{display:flex;gap:10px;align-items:center;font-size:15px;color:#E6EEF8}
 .rail li .ms{color:var(--cyan);font-size:20px}
-.rail .docimg{position:absolute;right:-48px;bottom:-28px;width:210px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));pointer-events:none;mask-image:linear-gradient(#000 78%,transparent)}
-.rail .doccap{position:absolute;left:0;bottom:6px;font-size:13px;color:#B9C9DE;max-width:150px}
+.rail .docimg{position:absolute;left:-44px;bottom:-28px;width:190px;height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35));pointer-events:none;mask-image:linear-gradient(#000 78%,transparent)}
+.rail .doccap{position:absolute;left:158px;right:-20px;bottom:6px;font-size:13px;color:#B9C9DE}
 .rail .doccap b{display:block;color:#fff;font-family:var(--display);font-weight:500;font-size:15px}
-.rail .phones{margin-top:auto;font-family:var(--mono);font-size:12.5px;color:#B9C9DE;display:grid;gap:4px;position:relative;z-index:1;padding-bottom:108px}
+.rail .phones{margin-top:auto;margin-left:158px;width:178px;font-family:var(--mono);font-size:12.5px;color:#B9C9DE;display:grid;gap:4px;position:relative;z-index:1;padding-bottom:108px}
 @media (min-width:980px) and (max-height:880px){
   .brand{padding-block:20px;overflow-x:hidden;overflow-y:auto}
   .brand .logo{height:40px}
@@ -60,8 +60,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   .rail p{font-size:14px;margin-top:10px}
   .rail ul{margin-top:18px;gap:8px}
   .rail li{font-size:14px}
-  .rail .docimg{width:148px;right:-32px;bottom:-20px}
-  .rail .phones{padding-bottom:104px;max-width:196px}
+  .rail .docimg{width:clamp(120px,calc(100vh - 600px),168px);bottom:-20px}
+  .rail .doccap{left:146px;right:0}
+  .rail .phones{margin-left:146px;width:170px;padding-bottom:104px}
 }
 
 /* ---------- top bar ---------- */
@@ -510,7 +511,7 @@ input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(147,229,
         <a href="tel:+19284872150" data-track="call_click" data-where="rail"><span>U.S. office</span><b>+1 (928) 487-2150</b></a>
         <a href="tel:+526585968115" data-track="call_click" data-where="rail"><span>Mexico office</span><b>+52 (658) 596-8115</b></a>
       </div>
-      <img class="docimg" src="{{DOCTOR}}" alt="">
+      <img class="docimg" src="img/dr-jose-highlight.png" alt="Dr. José Luis Morales" width="483" height="1000">
       <div class="doccap"><b>Dr. José Luis Morales</b>Prosthodontist and CEO, Losan Dental</div>
     </div>
   </aside>
