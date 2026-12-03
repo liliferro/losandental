@@ -1,5 +1,8 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.6.3 · 2026-12-03 · Dr. José Luis Morales en el destacado lateral
+- Se corrige únicamente el nombre del destacado lateral a Dr. José Luis Morales, como indicó Lili.
+
 ## v2.6.2 · 2026-11-04 · Corrección: foto y perfil reales del Dr. José Luis Morales
 - La foto y la cita sobre titanio y zirconia correspondían a otro doctor ("Dr Joseph", One Destination Clinic San Antonio). Lili lo confirmó y envió el material real. Se eliminaron la foto y la cita.
 - Nuevo perfil, tomado de la lámina enviada por Lili:
