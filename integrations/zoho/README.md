@@ -18,19 +18,24 @@ Se verificaron propietario, identificador, pipeline y etapa por lectura de la AP
 La respuesta real devuelve Pipeline como texto; se valida el nombre exacto, o el ID
 cuando la API entrega un objeto. No se han enviado pacientes históricos.
 
-Google Sheets ya tiene la cuenta de servicio autorizada; falta importar su clave al servidor.
-Se creó el proyecto privado
+Google Sheets está autorizado y activo. Se creó el proyecto privado
 `Losan Smile Backup` (`triple-water-518003-r0`, número `242893537268`) bajo
 `lilianaferro@gmail.com` y se habilitó la API de Sheets. Se creó la cuenta
 `losan-smile-backup@triple-water-518003-r0.iam.gserviceaccount.com`, ID
 `101426081799133012391`, sin añadir roles IAM sobre otros recursos. Se concedió edición
 exclusivamente en la hoja de Losan y sin enviar invitaciones por correo.
-Google emitió la clave `059eae118afa02cb99b3801234bbfbc7ea3bb23f` y notificó la descarga
-del archivo `triple-water-518003-r0-059eae118afa.json`. El evento de descarga no devolvió
-una ruta al agente y el archivo no apareció en la carpeta Descargas revisada. Se pidió
-a la administradora únicamente la ubicación del archivo, nunca su contenido. El JSON
-privado aún no está en Vault: el respaldo automático sigue pendiente y conserva el
-registro de prueba en la cola. No emitir una segunda clave sin resolver la primera.
+La clave `059eae118afa02cb99b3801234bbfbc7ea3bb23f` se importó desde el archivo que
+guardó la administradora en Descargas. Su JSON privado está cifrado en Vault, como
+`google_service_account` dentro de `losan_delivery_config`; no está en el repositorio,
+la landing ni las celdas. Se verificaron tipo, proyecto, email e ID de clave antes de
+importar, preservando la autorización de Zoho existente.
+
+Prueba en producción confirmada: el servidor copió `PRUEBA-LOSAN-ZOHO-20261216` en la
+fila 2 de `Landing Smile`, con 18 columnas y ambos IDs de Zoho conservados como texto.
+La base registró `sheet_synced` el `2026-12-17T03:59:06.181740Z`, en el primer intento,
+sin incidencias. La lectura independiente de Google Sheets confirmó el ID del registro,
+los IDs de lead y oportunidad, responsable, pipeline y etapa. La tarea comprueba la cola
+cada minuto y solo respalda registros ya confirmados en Zoho.
 
 Hoja nativa creada y privada: https://docs.google.com/spreadsheets/d/1ZK59E9E42L5e3C0N23DwCggMo9hhxrPWtr37HeEKqAA/edit
 Pestaña `Landing Smile`, ID `2127604530`. Encabezados definidos en `HEADERS` de `delivery.mjs`.

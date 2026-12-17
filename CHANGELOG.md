@@ -1,5 +1,10 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.7.3 · 2026-12-16 · Respaldo automático de Losan activo
+- Se importa la clave de la cuenta técnica de Google en Vault, cifrada y preservando la conexión existente con Zoho.
+- El servidor respalda automáticamente el registro ficticio en Landing Smile, fila 2, en el primer intento.
+- Se verifica el contenido por lectura independiente de la hoja y la confirmación de entrega en la base. El respaldo incluye IDs de Zoho, responsable, pipeline y etapa.
+
 ## v2.7.2 · 2026-12-16 · Cuenta exclusiva de Google para el respaldo
 - Se crea la cuenta técnica de Losan en el proyecto Google Cloud de respaldo administrado por lilianaferro@gmail.com.
 - Se concede edición únicamente a la hoja de Losan. No se envían correos de invitación.
