@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {syncCrm,backupSheet,HEADERS,FIELD,ORG,PIPELINE,OWNER_EMAIL,summarize} from '../supabase/functions/losan-delivery/delivery.mjs';
+import {syncCrm,backupSheet,setupCrm,HEADERS,FIELD,ORG,PIPELINE,OWNER_EMAIL,summarize} from '../supabase/functions/losan-delivery/delivery.mjs';
 const sample=()=>({id:'22222222-2222-4222-8222-222222222222',lead_id:'test-losan-20261216',nombre:'PRUEBA LOSAN',email:'test@example.com',telefono:'+12025550147',created_at:'2026-12-17T03:30:00Z',payload:{contacto:{consentimiento:true,whatsapp:true},mapa_dental:{faltantes:[3,4]},salud:{},viaje:{},metas:{}}});
 function fakeCrm({org=ORG,active=true,failDeal=false,duplicate=false,wrongOwner=false,missingField=false}={}){
   const records=new Map(),created=[];
@@ -73,4 +73,17 @@ test('an append timeout retries by submission ID without adding a second row',as
   const f=fakeSheet(),job={...sample(),lead_crm:'lead-id',deal_crm:'deal-id',synced:'2026-12-17T03:31:00Z'};
   await assert.rejects(backupSheet(job,async(...args)=>{const result=await f.sheets(...args);if(args[0]==='append')throw Error('network_timeout');return result;}),/network_timeout/);
   assert.equal(await backupSheet(job,f.sheets),2);assert.equal(f.rows.length,1);
+});
+test('setup validates the tenant before creating fields and can safely be repeated',async()=>{
+  const wrong=fakeCrm({org:'other'});await assert.rejects(setupCrm(wrong.crm),/organization_mismatch/);
+  const f=fakeCrm();const setup=await setupCrm(f.crm);assert.equal(setup.organization,ORG);assert.equal(setup.owner_id,'maria-id');
+  assert.equal((await setupCrm(f.crm)).owner_active,true);assert.equal(f.created.length,0);
+});
+test('the live CRM pipeline string is accepted and another pipeline is rejected',async()=>{
+  for(const pipeline of ['Ventas All on X','Other pipeline']){
+    const f=fakeCrm();
+    const crm=async(...args)=>{const r=await f.crm(...args);if(args[0].startsWith('Deals/')&&!args[0].includes('/search?'))r.data[0].Pipeline=pipeline;return r;};
+    if(pipeline==='Ventas All on X')assert.equal((await syncCrm(sample(),crm,async()=>{})).deal_crm,'deal-1');
+    else await assert.rejects(syncCrm(sample(),crm,async()=>{}),/pipeline_or_stage_mismatch/);
+  }
 });

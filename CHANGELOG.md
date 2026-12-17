@@ -1,5 +1,12 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.7.1 · 2026-12-16 · Zoho autorizado y validación de pipeline
+- Se autoriza el cliente propio de Losan, con credenciales cifradas en Vault y sin enviarlas a la landing o a la hoja.
+- Se crean los identificadores únicos de Lead y Deal. La API confirma a María como usuaria activa.
+- La prueba ficticia crea un lead y una oportunidad; la verificación del pipeline acepta el formato de texto observado en la API de Losan, además del objeto con ID.
+- Se incorpora autorización inicial dentro del servidor y consulta interna de comprobación, ambas protegidas por el secreto del worker.
+- Google Sheets queda pendiente de autorizar la cuenta técnica específica de su hoja. ODC no se modifica.
+
 ## v2.7.0 · 2026-12-16 · Preparación de conexión propia con Zoho y respaldo
 - Se despliegan una cola privada y un worker independiente en el Supabase de Losan, con autorización externa pendiente y activación deshabilitada por defecto.
 - Cada nuevo formulario consentido queda preparado para crear un Lead y un Deal en Ventas All on X, Consideración, asignados explícitamente a mariabarrera@odcsanantonio.com.

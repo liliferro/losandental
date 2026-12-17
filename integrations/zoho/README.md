@@ -8,10 +8,20 @@ la conexión. El servidor verifica que ese usuario esté activo antes de crear r
 ## Estado de activación
 
 La función `losan-delivery`, la cola privada y el disparador de cada minuto están
-desplegados en el Supabase independiente de Losan (`vnxwixupvydxqpncmabe`). La configuración
-empieza con `enabled:false`. Faltan autorizar el cliente de Zoho y la escritura automática
-en Google Sheets. No se han enviado pacientes reales ni se han importado los tres registros
-históricos existentes. Las pruebas de base se ejecutaron dentro de una transacción revertida.
+desplegados en el Supabase independiente de Losan (`vnxwixupvydxqpncmabe`). Zoho ya autorizó
+el cliente propio de Losan y la configuración está activada. El refresh token y el cliente
+se guardan cifrados en Vault. La API confirma a María como usuaria activa con ID
+`7738629000000739001`; aún tiene `confirm:false` hasta aceptar su invitación.
+Los campos únicos están creados y el registro ficticio `PRUEBA-LOSAN-ZOHO-20261216`
+ya creó el lead `7738629000000744009` y la oportunidad `7738629000000746001`.
+Se verificaron propietario, identificador, pipeline y etapa por lectura de la API.
+La respuesta real devuelve Pipeline como texto; se valida el nombre exacto, o el ID
+cuando la API entrega un objeto. No se han enviado pacientes históricos.
+
+Google Sheets aún requiere autorizar su cuenta de servicio. Se creó el proyecto privado
+`Losan Smile Backup` (`triple-water-518003-r0`, número `242893537268`) bajo
+`lilianaferro@gmail.com` y se habilitó la API de Sheets. El formulario de la cuenta
+`losan-smile-backup` está preparado, sin crear aún su clave ni conceder acceso a la hoja.
 
 Hoja nativa creada y privada: https://docs.google.com/spreadsheets/d/1ZK59E9E42L5e3C0N23DwCggMo9hhxrPWtr37HeEKqAA/edit
 Pestaña `Landing Smile`, ID `2127604530`. Encabezados definidos en `HEADERS` de `delivery.mjs`.
@@ -35,6 +45,11 @@ Intercambiar el grant en `https://accounts.zoho.com/oauth/v2/token` con el clien
 para obtener un refresh token. Guardar `client_id`, `client_secret` y `refresh_token` en el
 JSON cifrado de Vault `losan_delivery_config`. Nunca en Git, HTML, celdas o mensajes.
 Confirmar por API organización, usuario activo, nombres de campo y pipeline antes de activar.
+La función admite modo `setup`, autenticado por `x-worker`, que intercambia el grant
+dentro del servidor, verifica la organización, guarda el refresh token cifrado y crea
+solo los dos campos de control faltantes. El RPC de actualización es privado al rol de
+servidor y admite exclusivamente los resultados de autorización. Modo `inspect` permite
+verificar IDs, propietario, pipeline y etapa sin devolver contactos ni credenciales.
 
 ## Autorizar Google Sheets
 

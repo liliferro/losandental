@@ -4,6 +4,26 @@ export const OWNER_EMAIL = 'mariabarrera@odcsanantonio.com';
 export const FIELD = 'Losan_Submission_ID';
 export const HEADERS = ['ID landing','Fecha registro UTC','Nombre','Correo','Teléfono','Idioma','Origen','Resumen comercial','ID lead Zoho','ID oportunidad Zoho','Responsable','Pipeline','Etapa inicial','UTM source','UTM medium','UTM campaign','Confirmado en Zoho UTC','Respaldo UTC'];
 
+export async function setupCrm(crm) {
+  if(String((await crm('org')).org?.[0]?.zgid)!==ORG)throw Error('organization_mismatch');
+  const users=(await crm('users?type=AllUsers')).users||[];
+  const owners=users.filter(u=>String(u.email).toLowerCase()===OWNER_EMAIL);
+  if(owners.length!==1)throw Error('maria_not_found');
+  for(const mod of ['Leads','Deals']) {
+    let fields=(await crm('settings/fields?module='+mod)).fields||[];
+    if(!fields.some(f=>f.api_name===FIELD)){
+      const created=await crm('settings/fields?module='+mod,{fields:[{
+        field_label:'Losan Submission ID',data_type:'text',length:100,
+        unique:{case_sensitive:false},filterable:true
+      }]});
+      if(created.fields?.[0]?.code!=='SUCCESS')throw Error(mod+'_field_creation_failed');
+      fields=(await crm('settings/fields?module='+mod)).fields||[];
+    }
+    if(!fields.find(f=>f.api_name===FIELD)?.unique)throw Error(mod+'_unique_field_missing');
+  }
+  return {organization:ORG,owner_id:owners[0].id,owner_active:owners[0].status==='active',owner_confirmed:owners[0].confirm===true,field:FIELD};
+}
+
 export function summarize(job) {
   const p=job.payload||{}, map=p.mapa_dental||{}, health=p.salud||{}, travel=p.viaje||{}, goals=p.metas||{};
   const list=v=>Array.isArray(v)?v.join(', '):String(v??'No indicado');
@@ -60,7 +80,8 @@ export async function syncCrm(job, crm, progress) {
     }
     const read=(await crm(mod+'/'+result[key]+'?fields='+FIELD+',Owner'+(mod==='Deals'?',Pipeline,Stage':''))).data?.[0];
     if(read?.[FIELD]!==external||read?.Owner?.id!==owner)throw Error(mod+'_identity_or_owner_mismatch');
-    if(mod==='Deals'&&(read.Pipeline?.id!==PIPELINE||read.Stage!=='Consideración'))throw Error('Deals_pipeline_or_stage_mismatch');
+    const pipelineMatches=typeof read?.Pipeline==='string'?read.Pipeline==='Ventas All on X':read?.Pipeline?.id===PIPELINE;
+    if(mod==='Deals'&&(!pipelineMatches||read.Stage!=='Consideración'))throw Error('Deals_pipeline_or_stage_mismatch');
   }
   return result;
 }
