@@ -1,5 +1,10 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.7.2 · 2026-12-16 · Cuenta exclusiva de Google para el respaldo
+- Se crea la cuenta técnica de Losan en el proyecto Google Cloud de respaldo administrado por lilianaferro@gmail.com.
+- Se concede edición únicamente a la hoja de Losan. No se envían correos de invitación.
+- Google emite la clave privada, pendiente de localizar el archivo descargado e importarlo cifrado en Vault. El respaldo aún no está activo; la entrega a Zoho sigue confirmada.
+
 ## v2.7.1 · 2026-12-16 · Zoho autorizado y validación de pipeline
 - Se autoriza el cliente propio de Losan, con credenciales cifradas en Vault y sin enviarlas a la landing o a la hoja.
 - Se crean los identificadores únicos de Lead y Deal. La API confirma a María como usuaria activa.

@@ -18,10 +18,19 @@ Se verificaron propietario, identificador, pipeline y etapa por lectura de la AP
 La respuesta real devuelve Pipeline como texto; se valida el nombre exacto, o el ID
 cuando la API entrega un objeto. No se han enviado pacientes históricos.
 
-Google Sheets aún requiere autorizar su cuenta de servicio. Se creó el proyecto privado
+Google Sheets ya tiene la cuenta de servicio autorizada; falta importar su clave al servidor.
+Se creó el proyecto privado
 `Losan Smile Backup` (`triple-water-518003-r0`, número `242893537268`) bajo
-`lilianaferro@gmail.com` y se habilitó la API de Sheets. El formulario de la cuenta
-`losan-smile-backup` está preparado, sin crear aún su clave ni conceder acceso a la hoja.
+`lilianaferro@gmail.com` y se habilitó la API de Sheets. Se creó la cuenta
+`losan-smile-backup@triple-water-518003-r0.iam.gserviceaccount.com`, ID
+`101426081799133012391`, sin añadir roles IAM sobre otros recursos. Se concedió edición
+exclusivamente en la hoja de Losan y sin enviar invitaciones por correo.
+Google emitió la clave `059eae118afa02cb99b3801234bbfbc7ea3bb23f` y notificó la descarga
+del archivo `triple-water-518003-r0-059eae118afa.json`. El evento de descarga no devolvió
+una ruta al agente y el archivo no apareció en la carpeta Descargas revisada. Se pidió
+a la administradora únicamente la ubicación del archivo, nunca su contenido. El JSON
+privado aún no está en Vault: el respaldo automático sigue pendiente y conserva el
+registro de prueba en la cola. No emitir una segunda clave sin resolver la primera.
 
 Hoja nativa creada y privada: https://docs.google.com/spreadsheets/d/1ZK59E9E42L5e3C0N23DwCggMo9hhxrPWtr37HeEKqAA/edit
 Pestaña `Landing Smile`, ID `2127604530`. Encabezados definidos en `HEADERS` de `delivery.mjs`.
