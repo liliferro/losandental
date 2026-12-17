@@ -1,5 +1,9 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.7.4 · 2026-12-16 · Google Tag Manager de Losan
+- Se instala el contenedor GTM-5HHWCL8Q con carga asíncrona, evento inicial gtm.js y la función gtag solicitada.
+- Se conserva la capa de eventos existente. La carga se limita al dominio de producción de Losan y excluye las vistas de demostración y clínica.
+
 ## v2.7.3 · 2026-12-16 · Respaldo automático de Losan activo
 - Se importa la clave de la cuenta técnica de Google en Vault, cifrada y preservando la conexión existente con Zoho.
 - El servidor respalda automáticamente el registro ficticio en Landing Smile, fila 2, en el primer intento.
