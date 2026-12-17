@@ -5,3 +5,4 @@ node_modules/
 dist/_preview.html
 tests/*.png
 .DS_Store
+supabase/.temp/

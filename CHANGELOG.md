@@ -1,5 +1,13 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.7.0 · 2026-12-16 · Preparación de conexión propia con Zoho y respaldo
+- Se despliegan una cola privada y un worker independiente en el Supabase de Losan, con autorización externa pendiente y activación deshabilitada por defecto.
+- Cada nuevo formulario consentido queda preparado para crear un Lead y un Deal en Ventas All on X, Consideración, asignados explícitamente a mariabarrera@odcsanantonio.com.
+- Identificador único en cada módulo, persistencia de IDs parciales y reintentos independientes para Zoho y Google Sheets.
+- Hoja privada de respaldo creada con pestaña Landing Smile. La copia se habilita únicamente tras confirmar ambos registros de Zoho.
+- Pruebas de organización, propietario, duplicados, fallos parciales y respaldo. El payload público y la experiencia del paciente se conservan.
+- Estado y pasos de autorización: integrations/zoho/README.md. ODC no se modifica.
+
 ## v2.6.6 · 2026-12-03 · Cargo del doctor destacado
 - Se actualiza el cargo del Dr. José Luis Morales en el lateral a Expert Implantologist, según indicación de Lili.
 - Se elimina CEO de la ficha del equipo.

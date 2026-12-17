@@ -1,0 +1,11 @@
+{
+  "fields": [
+    {
+      "field_label": "Losan Submission ID",
+      "data_type": "text",
+      "length": 100,
+      "unique": {"case_sensitive": false},
+      "filterable": true
+    }
+  ]
+}
