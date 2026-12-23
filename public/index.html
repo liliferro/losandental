@@ -41,10 +41,11 @@
 </head>
 <body>
 <!-- Google Tag Manager: Losan production. Internal previews do not send tracking. -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5HHWCL8Q" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function (w, d) {
   var qs = new URLSearchParams(w.location.search), hash = w.location.hash.toLowerCase();
-  if (w.location.hostname !== 'losandental.vercel.app' || qs.get('demo') === '1' || qs.get('modo') === 'clinica' || hash === '#demo' || hash === '#clinica') return;
+  if (!['smile.losandental.com', 'losandental.vercel.app'].includes(w.location.hostname) || qs.get('demo') === '1' || qs.get('modo') === 'clinica' || hash === '#demo' || hash === '#clinica') return;
   w.dataLayer = w.dataLayer || [];
   w.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
   w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };

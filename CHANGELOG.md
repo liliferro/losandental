@@ -1,5 +1,10 @@
 # CHANGELOG · Losan Smile Path
 
+## v2.7.5 · 2026-12-23 · GTM en smile.losandental.com
+- Se habilita la carga de GTM-5HHWCL8Q en el dominio de producción `smile.losandental.com`, además de `losandental.vercel.app`.
+- Se agrega el bloque noscript de GTM al inicio del contenido de la página. Las vistas de demostración y clínica siguen sin enviar medición.
+- El JSON que llega al CRM y a Supabase no cambia.
+
 ## v2.7.4 · 2026-12-16 · Google Tag Manager de Losan
 - Se instala el contenedor GTM-5HHWCL8Q con carga asíncrona, evento inicial gtm.js y la función gtag solicitada.
 - Se conserva la capa de eventos existente. La carga se limita al dominio de producción de Losan y excluye las vistas de demostración y clínica.
